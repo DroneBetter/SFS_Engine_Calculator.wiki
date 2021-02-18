@@ -14,7 +14,7 @@ Spaceflight Simulator has fuel in tanks. 1/10th of their mass persists after the
 
 It's calculated by `f=t/g-m`, because thrust is total liftable mass at Earth surface gravity, but liftable mass is inversely proportional to gravity, and optimum fuel mass initially balances it to begin with no acceleration, any less fuel would reduce initial upwards acceleration (which is the entire operation) and any more would cause initial downwards acceleration.
 
-**Optimum tank mass** is calculated by `r = -5.5(m ± sqrt(g*m*40ci+81gm))`, I don't know why, Mathematica said it was right.
+**Optimum tank mass** is calculated by `r = -5.5(m ± sqrt(gm*(40ci+81gm)))`, I don't know why, Mathematica said it was right.
 
 ***
 
