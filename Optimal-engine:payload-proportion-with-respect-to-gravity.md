@@ -10,4 +10,4 @@ For given m, t, f and g, the highest y value is `sqrt(5)*(5*g*m-49*t)^2/(49*f*(5
 
 The corresponding x value is `(-5*g*m-7*sqrt(5*g*m*t))/(5*g*m^2-49*m*t)`.
 
-Thus, engines in optimal proportions can be compared with each other across planets.
+However, this only works if engines' masses have no bearing on prior stages' efficiency (which only applies in launch stages or if using cheats). To maximise delta-v for given total mass (including engines), the acceleration equation's output should be divided by `x*m+1`. The optimal x value is `(-15*g*m-sqrt(5)*sqrt(5*g^2*m^2+392*g*m*t))/(4*(5*g*m^2-49*m*t))`, and the optimal y value is the output of [this equation](https://www.wolframalpha.com/input/?i=solve+y%3D%28%28x*t%29%2F%28x*m%2B1%29-%28g%2F9.8%29%29%2F%28x*f*%28x*m%2B1%29%29+for+x%3D%28-15*g*m-sqrt%285%29*sqrt%285*g%5E2*m%5E2%2B392*g*m*t%29%29%2F%284*%285*g*m%5E2-49*m*t%29%29), I think it would be easier (and likely faster) to substitute optimal x into the general one.
