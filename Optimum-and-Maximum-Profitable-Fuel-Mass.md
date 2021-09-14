@@ -20,7 +20,7 @@ It's calculated by `f=t/g-m`, because thrust is total liftable mass at Earth sur
 
 **Maximum profitable fuel mass** is the threshold at which the total acceleration throughout operation is zero, because the total upwards delta-v during operation below the optimum fuel mass is equal to the downwards delta-v above it.
 
-It can't be computed exactly in a single equation (because doing so requires the uncomputable [[Lambert W function|https://Wikipedia.org/wiki/Lambert W function]]), but the simplest iterative equation is `f’ = c*i*ln((f+m)/m)/g` 
+It can't be computed exactly in a single equation (because doing so requires the [[Lambert W function|https://Wikipedia.org/wiki/Lambert W function]] that can only be approached, not computed), but the simplest iterative equation is `f’ = c*i*ln((f+m)/m)/g` 
 
 **Maximum profitable tank mass** is `r’ = c*i*ln((r+m)/m+r/10)/g`, it's the same except you add non-fuel tank mass to non-fuel mass.
 
