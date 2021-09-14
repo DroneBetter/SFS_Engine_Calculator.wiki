@@ -20,12 +20,12 @@ It's calculated by `f=t/g-m`, because thrust is total liftable mass at Earth sur
 
 **Maximum profitable fuel mass** is the threshold at which the total acceleration throughout operation is zero, because the total upwards delta-v during operation below the optimum fuel mass is equal to the downwards delta-v above it.
 
-It can't be computed exactly in a single equation (because doing so requires the [[Lambert W function|https://Wikipedia.org/wiki/Lambert W function]] that can only be approached, not computed), but the simplest iterative equation is `f’ = c*i*ln((f+m)/m)/g` 
+It can't be computed exactly in a single equation (because doing so requires the [[Lambert W function|https://en.wikipedia.org/wiki/Lambert_W_function]], which [[is only computable by convergent series|https://purehost.bath.ac.uk/ws/portalfiles/portal/389867/Davenport_ITSF_19_10_709.pdf]]), but the simplest iterative equation is `f’ = c*i*ln((f+m)/m)/g`.
 
 **Maximum profitable tank mass** is `r’ = c*i*ln((r+m)/m+r/10)/g`, it's the same except you add non-fuel tank mass to non-fuel mass.
 
 ***
 
-These are useful when pointing directly upwards, but may not be as good when the craft is at an angle (like when orbiting).
+These only work when pointing directly upwards, opposing gravity, not at an angle.
 
-In orbital stages, where gravity is 0, both fuel equations will output infinity, because neither gravity's delta-v nor its derivative (both 0) are ever reached by the Tsiolkovsky rocket equation's output (which only increases with respect to fuel mass, and doesn't decrease), so additional fuel always means additional range. Maximum profitable masses don't apply, because total gravity force can still never exceed total propulsive force (which isn't 0), but optimum tank mass still applies, above it additional tank mass becomes detrimental because its reduction in future efficiency (as unnecessary payload) after its use outweighs its use's delta-v.
+In orbital stages, where gravity undergone is 0, both the maximum and optimal fuel equations will output infinity because additional fuel always increases delta-v (its derivative approaching 0 at higher values instead of a number beneath it). Only optimum tank mass still applies, above it additional tank mass becomes detrimental because its reduction in future efficiency (as unnecessary payload) after its use outweighs its use's delta-v. A program like the engine calculator would have to be written for solving the discrete problem of stage sizes (too low causing the mass of decouplers to be too high a proportion of mass, too high causing the mass of used fuel tanks to be too high), these equations only yield upper limits.
