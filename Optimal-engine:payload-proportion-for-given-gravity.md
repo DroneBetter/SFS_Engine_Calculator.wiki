@@ -4,7 +4,7 @@ These describe optimal ratios of single engines to solve for the continuous prob
 
 Key: m is engine mass, t is engine thrust, f is fuel consumption, g is gravity undergone.
 
-A stage's total upwards acceleration when there are x engines per tonne of payload is `y=((x*t)/(x*m+1)-(g/9.8))/(x*f)`.
+A stage's total upwards acceleration when there are x engines per tonne of payload is `y=(x*t/(x*m+1)-g/9.8)/(x*f)`, which simplifies to `y=f*(t/(1+m*x)-g/9.8*x)`.
 
 The numerator is the total thrust (`x*t`) per mass (`x*m+1`) minus gravity (`g/9.8`, because thrust is measured in g's exerted times mass but gravity is measured in m/s^2), for the total acceleration, the denominator is the rate of fuel consumption.
 
