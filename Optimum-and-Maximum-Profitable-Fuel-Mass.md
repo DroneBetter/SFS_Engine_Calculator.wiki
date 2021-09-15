@@ -2,19 +2,18 @@ Disclaimer: These equations are only calculated in the Scratch version, currentl
 
 ***
 
-Syntax: i is specific impulse (s), m is non-fuel mass (t), f is fuel mass (t), r is tank mass (t), g is gravity (g), c is rate of fuel consumption (t/s) and t is thrust (measured by the game in tonnes but equivalent to the mass acceleratable to 1g).
+Syntax: `i` is specific impulse (s), `m` is non-fuel mass (t), `f` is fuel mass (t), `g` is gravity (g), `c` is rate of fuel consumption (t/s) and `t` is thrust (measured by the game in tonnes but equivalent to the mass acceleratable to 1g).
 
 These equations were derived from the Tsiolkovsky rocket equation, that a continuously-propellant-burning spacecraft's total possible change in velocity, is `i*ln((m+f)/m)`. Gravity's total downwards delta-v is `g*f/c`.
 
-Spaceflight Simulator has fuel in tanks. 1/10th of their mass persists after their fuel is exhausted, meaning the equations are derived from `i*ln((r+m)/(r/10+m))-g*r*0.9/c`, which has the unknown in multiple places, making them more complicated. There are two equations for each value, one for `f`, the other for `r`.
-
+Spaceflight Simulator has fuel in tanks. 1/10th of their mass (`r`) persists after their fuel is exhausted, meaning the equations are derived from `i*ln((r+m)/(r/10+m))-g*r*0.9/c`.
 ***
 
 **Optimum fuel mass** is the threshold at which any additional fuel is detrimental to delta-v, because its extra thrust is outweighed by the gravity undergone during its operation time.
 
 It's calculated by `f=t/g-m`, because thrust is total liftable mass at Earth surface gravity, but liftable mass is inversely proportional to gravity, and optimum fuel mass initially balances it to begin with no acceleration, any less fuel would reduce initial upwards acceleration (which is the entire operation) and any more would cause initial downwards acceleration.
 
-**Optimum tank mass** is calculated by `r = -5.5(m ± sqrt(gm*(40ci+81gm)))`.
+**Optimum tank mass** is calculated by `r=-5.5(m±sqrt(gm*(40ci+81gm)))`.
 
 ***
 
