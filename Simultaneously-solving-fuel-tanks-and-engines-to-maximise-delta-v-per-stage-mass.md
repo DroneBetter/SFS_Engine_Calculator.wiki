@@ -14,6 +14,6 @@ This equation can be applied with parameters of one of the seven different engin
 
 However, using the [Newton-Raphson method](https://en.wikipedia.org/wiki/Newton's_method), a convergent series can be found, with accuracy depending on the number of iterations it computes, its inaccuracy quickly falling beneath the granularity of Spaceflight Simulator itself.
 
-`x'=x+((m*x+z+1)*(10*m*x+z+10)^2*(-10*c*i*x*(m*x+z)*ln(10*(m*x+z+1)/(10*m*x+z+10))+90*c*i*x*z/(10*m*x+z+10)+9*g*z*(m*x+z)))/(90*c*i*z*(20*m^2*x^2+2*m*x*(11*z+10)+z*(2*z+11)))`
+`x'=x+((m*x+z+1)*(10*m*x+z+10)*(90*c*i*x*z+(10*m*x+z+10)*(9*g*z*(m*x+z)-10*c*i*x*(m*x+z)*ln(10*(m*x+z+1)/(10*m*x+z+10)))))/(90*c*i*z*(20*m^2*x^2+2*m*x*(11*z+10)+z*(2*z+11)))`
 
-`z'=z-((1+z+m*x)*(10+z+10*m*x)^2*(9*(1+m*x)*(-10*c*i*x/(10+z+10*m*x)+g)+10*c*i*x*ln(10*(1+z+m*x)/(10+z+10*m*x))))/(90*c*i*x*(1+m*x)*(11+2*z+11*m*x))`
+`z=z-((1+z+m*x)*(10+z+10*m*x)^2*(9*(1+m*x)*(g-10*c*i*x/(10+z+10*m*x))+10*c*i*x*ln(10*(1+z+m*x)/(10+z+10*m*x))))/(90*c*i*x*(1+m*x)*(11+2*z+11*m*x))`
