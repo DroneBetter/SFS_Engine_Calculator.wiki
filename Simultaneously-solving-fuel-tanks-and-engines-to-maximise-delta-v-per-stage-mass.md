@@ -2,7 +2,7 @@ This page's contents supersede both [[Optimum and Maximum Profitable Fuel Mass]]
 
 ***
 
-**These equations don't account for atmospheric drag or # .**
+**These equations don't account for atmospheric drag or the change in gravity over operation, those have to be approximated manually, and they only work for flying directly upwards.**
 
 The equation for a stage's delta-v per total mass is: `y=(i*ln((z+m*x+1)/(z/10+m*x+1))-9*g*z/(10*c*x))/(z+m*x+1)`
 
