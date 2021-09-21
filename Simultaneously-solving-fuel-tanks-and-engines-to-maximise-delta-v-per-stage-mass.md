@@ -12,8 +12,10 @@ Explanation: `i*ln((z+m*x+1)/(z/10+m*x+1))` is the Tsiolkovsky rocket equation, 
 
 This equation can be applied with parameters of one of the seven different engines (though RCS thrusters can never practically exceed Kolibris), but for a given engine, finding the x and z pair that yield the maximum y is difficult to achieve algebraically, because instances of both variables exist inside a logarithm and in the denominator. Mathematica says it can't solve the equation with its current means.
 
-However, using the [Newton-Raphson method](https://en.wikipedia.org/wiki/Newton's_method), a convergent series can be found, with accuracy depending on the number of iterations it computes, its inaccuracy quickly falling beneath the granularity of Spaceflight Simulator itself.
+However, using the [Newton-Raphson method](https://en.wikipedia.org/wiki/Newton's_method) in Mathematica, a convergent series can be found, with accuracy depending on the number of iterations it computes, its inaccuracy quickly falling beneath the granularity of Spaceflight Simulator itself.
 
-`x'=x+((m*x+z+1)*(10*m*x+z+10)*(90*c*i*x*z+(10*m*x+z+10)*(9*g*z*(m*x+z)-10*c*i*x*(m*x+z)*ln(10*(m*x+z+1)/(10*m*x+z+10)))))/(90*c*i*z*(20*m^2*x^2+2*m*x*(11*z+10)+z*(2*z+11)))`
+In these series, impulse and consumption aren't used, because they only yield conversion factors for the ratio that don't change the x and z position of the maximum, but thrust is `t`.
 
-`z=z-((1+z+m*x)*(10+z+10*m*x)^2*(9*(1+m*x)*(g-10*c*i*x/(10+z+10*m*x))+10*c*i*x*ln(10*(1+z+m*x)/(10+z+10*m*x))))/(90*c*i*x*(1+m*x)*(11+2*z+11*m*x))`
+`x'=x+((m*x+z+1)*(10*m*x+z+10)*(90*t*x*z+(10*m*x+z+10)*(9*g*z*(m*x+z)-10*t*x*(m*x+z)*ln(10*(m*x+z+1)/(10*m*x+z+10)))))/(90*t*z*(20*m^2*x^2+2*m*x*(11*z+10)+z*(2*z+11)))`
+
+`z'=z-((1+z+m*x)*(10+z+10*m*x)^2*(9*(1+m*x)*(g-10*t*x/(10+z+10*m*x))+10*t*x*ln(10*(1+z+m*x)/(10+z+10*m*x))))/(90*t*x*(1+m*x)*(11+2*z+11*m*x))`
