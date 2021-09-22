@@ -16,6 +16,6 @@ However, using the [Newton-Raphson method](https://en.wikipedia.org/wiki/Newton'
 
 In these series, impulse and consumption aren't used, because they only yield conversion factors for the ratio that don't change the x and z position of the maximum, but thrust is `t`.
 
-`x'=x+((m*x+z+1)*(10*m*x+z+10)*(x+(10*m*x+z+10)*(g*(m*x+z)/10*t-x*(m*x+z)*ln(10*(m*x+z+1)/(10*m*x+z+10))/9*z)))/(20*m^2*x^2+2*m*x*(11*z+10)+z*(2*z+11))`
+`x'=x+((m*x+z+1)*(10*m*x+z+10)*(x+(10*m*x+z+10)*((m*x+z)-x*(m*x+z)*ln(10*(m*x+z+1)/(10*m*x+z+10))/(9*z))))/(20*m^2*x^2+2*m*x*(11*z+10)+z*(2*z+11))`
 
-`z'=z-((1+z+m*x)*(10+z+10*m*x)^2*(9*(1+m*x)*(g-10*t*x/(10+z+10*m*x))+10*t*x*ln(10*(1+z+m*x)/(10+z+10*m*x))))/(90*t*x*(1+m*x)*(11+2*z+11*m*x))`
+`z'=z-((1+z+m*x)*(10+z+10*m*x)^2*(9*(1+m*x)*(g-10*t*x/(10+z+10*m*x))+10*t*x*ln(10*(1+z+m*x)/(10+z+10*m*x))))/(90*t*x*(1+m*x)*(11+2*z+11*m*x))`# 
