@@ -6,7 +6,7 @@ Key: `g` is gravitational field strength (treated as constant), `n` is payload m
 
 With x engines at time t through operation, a stage's momentary upwards acceleration, per tonne of non-engine (payload and fuel) is `x*y/((n+f-x*f*t)+x*m)*9.8-g`.
 
-The numerator is the total thrust (`x*y`) per mass (`n+f-x*f*t`) times standard gravity (because thrust is measured in g's exerted per tonne but gravity is measured in zm/s**2`) minus gravity (`g`), for the total acceleration, the denominator is the rate of fuel consumption. It simplifies to `=(y/(n+m*x)-g/(9.8*x))/f`.
+The numerator is the momentary acceleration (the total thrust (`x*y`) per mass (`n+f-x*f*t`) times standard gravity (because thrust is measured in g's exerted per tonne but gravity is measured in `m/s**2`) minus gravity (`g`)), the denominator is the rate of fuel consumption. It simplifies to `=(y/(n+m*x)-g/(9.8*x))/f`.
 
 As time `t` increases from `0` to `f/(x*c)`, the delta-v is `∫_0^(f/(x*c)) x*y/((n+f-x*c*t)+x*m)*9.8-g dt = 9.8*y*ln((m*x+n+f)/(m*x+n))/c-g*f/(x*c) = (9.8*y*ln((m*x+n+f)/(m*x+n))-g*f/x)/c = (9.8*y*ln(1+f/(m*x+n))-g*f/x)/c`.
 
