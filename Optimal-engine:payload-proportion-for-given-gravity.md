@@ -1,17 +1,17 @@
 **Warning: These equations only generate upper limits, they don't account for atmospheric drag beneath Karman line (but it doesn't apply on Mercury, the moon, Phobos, Deimos, Io, Ganymede and Callisto) and assume gravity and payload mass are static.**
 
-These equations yield optimal quantities of engines per tonne of payload, solving the continuous problem of momentary Spaceflight Simulator engine selection. The calculator itself solves for the discrete one.
+These equations yield optimal quantities of engines per tonne of payload, solving the continuous problem of Spaceflight Simulator engine selection with fixed gravity. The calculator itself solves for the specific discrete combination that maximises delta-v in the.
 
-Key: g is gravity undergone. Per engine, m is mass, t is thrust, f is fuel consumption.
+Key: `g` is gravitational field strength (treated as constant), `n` is payload mass, `f` is fuel mass. Per engine, `m` is mass, `y` is thrust, `c` is fuel consumption.
 
-A stage's total upwards acceleration when there are x engines per tonne of non-engine (payload and fuel) is `y=(x*t/(x*m+1)-g/9.8)/(x*f)`.
+With x engines at time t through operation, a stage's momentary upwards acceleration, per tonne of non-engine (payload and fuel) is `x*y/((n+f-x*f*t)+x*m)*9.8-g`.
 
-The numerator is the total thrust (`x*t`) per mass (`x*m+1`) minus gravity (`g/9.8`, because thrust is measured in g's exerted times mass but gravity is measured in m/s^2), for the total acceleration, the denominator is the rate of fuel consumption. It simplifies to `y=(-g/(9.8*x)+t/(1+m*x))/f`.
+The numerator is the total thrust (`x*y`) per mass (`n+f-x*f*t`) times standard gravity (because thrust is measured in g's exerted per tonne but gravity is measured in zm/s**2`) minus gravity (`g`), for the total acceleration, the denominator is the rate of fuel consumption. It simplifies to `=(y/(n+m*x)-g/(9.8*x))/f`.
 
-For given g and engine m, t and f, the highest y value is `(5*g*m+49*t-14*sqrt(5*g*m*t))/(49*f)`.
+As time `t` increases from `0` to `f/(x*c)`, the delta-v is `∫_0^(f/(x*c)) x*y/((n+f-x*c*t)+x*m)*9.8-g dt = 9.8*y*ln((m*x+n+f)/(m*x+n))/c-g*f/(x*c) = (9.8*y*ln((m*x+n+f)/(m*x+n))-g*f/x)/c = (9.8*y*ln(1+f/(m*x+n))-g*f/x)/c`.
 
-The corresponding x value is `(5*g)/(7*sqrt(5*g*m*t)-5*g*m)`.
+This can't be solved for the x value corresponding with its maximum analytically, I don't think, but the Newton-Raphson method yields `x'=(9.8*y*ln(1+f/(n+m*x))-(f*g)/x)/((9.8*f*m*y)/((n+m*x)^2+f*(n+m*x))-(f*g)/x**2)` .
 
-However, this only works if engines' masses have no bearing on prior stages' efficiency (which only applies in launch stages or if using cheats). To maximise delta-v for a given total mass (including engines), the equation solved for its positive local maximum should be divided by `x*m+1`, making the optimal x value `-10*g/(15*g*m-sqrt((5*g*m)*(5*g*m+392t)))`, and the highest y value `(5*g*m-49*t)*(3*s-196*t-10*g*m)/(49*f*(s+196*t))` for `s=sqrt((5*g*m)*(5*g*m+392t))-5*g*m`, but it would be easier to substitute optimal x into the y for given x one.
+This is all very well for launch stages where mass can be unbounded, but most stages are going to be payloads for prior stages first, for which you want to maximise delta-v times the proportion of the prior stage's payload that this stage's payload  occupies, `(9.8*y*ln(1+f/(m*x+n))-g*f/x)/c*n/(n+f+m*x)`, which by the Newton-Raphson method can be computed `x'=(x*(m*x+n)*(f+m*x+n)*(5*f*g-49*x*y*ln(1+f/(m*x+n))))/((m*x+n)*(5*f**2*g-49*m*x**2*y*ln(1+f/(m*x+n)))+f*(5*g*(2*m**2*x**2+3*m*n*x+n**2)-49*m*x**2*y))`.
 
 Here's a [Desmos graph](https://www.desmos.com/calculator/02gk1ty5qh) graphing each engine's effective specific impulse over altitude with a slider for planets, gravity decreases linearly beneath the surface and the Karman line and sphere of influence limits are displayed also.
